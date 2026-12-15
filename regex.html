@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pink-search: regex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; --fg: #eee; --muted: #999; --accent: #4ade80; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #111; color: var(--fg); }
+  header { padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; border-bottom: 1px solid #333; }
+  h1 { font-size: 16px; margin: 0 12px 0 0; }
+  .drop { border: 1px dashed #555; border-radius: 6px; padding: 6px 10px; display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .drop.over { border-color: var(--accent); }
+  .drop img { height: 32px; max-width: 64px; object-fit: contain; background: #222; }
+  .drop input { display: none; }
+  button { background: #222; color: var(--fg); border: 1px solid #444; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  #status { color: var(--muted); flex-basis: 100%; order: 11; }
+  #stage { color: var(--accent); flex-basis: 100%; order: 10; min-height: 1.4em; }
+  .rows { display: grid; grid-template-columns: auto 22em auto; gap: 8px 8px; align-items: center; }
+  .rows label { color: var(--muted); }
+  .re { font: 13px ui-monospace, monospace; background: #000; color: #f9a8d4; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; }
+  .re.bad { border-color: #f87171; }
+  #repo { margin-left: auto; color: var(--muted); }
+  #repo:hover { color: var(--fg); }
+  main { padding: 12px 16px; }
+  pre { margin: 2px 0 10px; font: 13px ui-monospace, monospace; color: #666; letter-spacing: 1px; overflow-x: auto; }
+  pre b { color: #4ade80; font-weight: normal; background: #132; }
+  .label { color: var(--muted); margin: 0; }
+  #text { margin-top: 12px; }
+  canvas#view { width: 100%; height: auto; background: #000; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<header>
+  <h1>pink-search</h1>
+  <label class="drop" id="dropHay">Haystack <img id="hayThumb" alt=""><input type="file" id="hayFile" accept="image/*"></label>
+  <div class="rows">
+    <label for="remove">Remove</label><input id="remove" class="re" spellcheck="false" autocomplete="off"><button id="btnRemove" disabled>Remove</button>
+    <label for="search">Search</label><input id="search" class="re" spellcheck="false" autocomplete="off"><button id="btnSearch" disabled>Search</button>
+  </div>
+  <a id="repo" href="https://github.com/Fox-Islam/pink-search">GitHub</a>
+  <span id="stage"></span>
+  <span id="status"></span>
+</header>
+<main>
+  <canvas id="view"></canvas>
+  <div id="text" hidden>
+    <div class="label" id="rowLabel"></div><pre id="rowText"></pre>
+    <div class="label" id="colLabel"></div><pre id="colText"></pre>
+  </div>
+</main>
+
+<script src="regex-search.js"></script>
+<script src="regex-app.js"></script>
+</body>
+</html>
