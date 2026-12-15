@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pink-search: density</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; --fg: #eee; --muted: #999; --accent: #4ade80; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #111; color: var(--fg); }
+  header { padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; border-bottom: 1px solid #333; }
+  h1 { font-size: 16px; margin: 0 12px 0 0; }
+  .drop { border: 1px dashed #555; border-radius: 6px; padding: 6px 10px; display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .drop.over { border-color: var(--accent); }
+  .drop img { height: 32px; max-width: 64px; object-fit: contain; background: #222; }
+  .drop input { display: none; }
+  button { background: #222; color: var(--fg); border: 1px solid #444; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  #status { color: var(--muted); }
+  #repo { margin-left: auto; color: var(--muted); }
+  #repo:hover { color: var(--fg); }
+  main { padding: 12px 16px; }
+  canvas#view { width: 100%; height: auto; background: #000; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<header>
+  <h1>pink-search</h1>
+  <label class="drop" id="dropHay">Haystack <img id="hayThumb" alt=""><input type="file" id="hayFile" accept="image/*"></label>
+  <label class="drop" id="dropNeedle">Needle <img id="needleThumb" alt=""><input type="file" id="needleFile" accept="image/*"></label>
+  <button id="btnRun" disabled>Find</button>
+  <button id="btnSorted" aria-pressed="false" disabled>Show sorted</button>
+  <span id="status"></span>
+  <a id="repo" href="https://github.com/Fox-Islam/pink-search">GitHub</a>
+</header>
+<main>
+  <canvas id="view"></canvas>
+</main>
+
+<script src="density-search.js"></script>
+<script src="density-app.js"></script>
+</body>
+</html>
