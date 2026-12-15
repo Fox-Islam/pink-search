@@ -17,6 +17,8 @@
   button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
   button:disabled { opacity: .4; cursor: default; }
   #status { color: var(--muted); }
+  #repo { margin-left: auto; color: var(--muted); }
+  #repo:hover { color: var(--fg); }
   main { padding: 12px 16px; }
   canvas#view { width: 100%; height: auto; background: #000; image-rendering: pixelated; }
 </style>
@@ -29,6 +31,7 @@
   <button id="btnRun" disabled>Find</button>
   <button id="btnSorted" aria-pressed="false" disabled>Show sorted</button>
   <span id="status"></span>
+  <a id="repo" href="https://github.com/Fox-Islam/pink-search">GitHub</a>
 </header>
 <main>
   <canvas id="view"></canvas>
